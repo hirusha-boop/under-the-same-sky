@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Under the Same Sky 🌌</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;display:flex;align-items:center;
+ justify-content:center;overflow:hidden;padding:20px;
+ color:#edf4ff;font-family:Georgia,serif;
+ background:radial-gradient(ellipse at top,#19385e,#08172c 55%,#020813);
+}
+#stars{position:fixed;inset:0;pointer-events:none}
+.star{position:absolute;width:2px;height:2px;background:white;
+ border-radius:50%;box-shadow:0 0 8px #b8d9ff;
+ animation:twinkle 3s infinite alternate}
+@keyframes twinkle{to{opacity:.2;transform:scale(.5)}}
+.moon{position:fixed;top:9%;right:12%;width:70px;height:70px;
+ border-radius:50%;background:#e7f0ff;
+ box-shadow:0 0 35px #a9caff,0 0 90px #8dbaff55}
+main{position:relative;width:min(100%,580px);padding:40px 25px;
+ text-align:center;border:1px solid #a9caff44;border-radius:22px;
+ background:#0b1c32df;box-shadow:0 20px 70px #0009}
+.small{font:11px Arial;letter-spacing:4px;color:#a9c9ef}
+h1{font-size:clamp(34px,8vw,50px);font-weight:normal;margin:22px 0}
+p{color:#b9c9df;line-height:1.8}
+input{width:100%;padding:15px;margin-top:18px;border-radius:10px;
+ border:1px solid #9fc5ff66;background:#061326;color:white;
+ text-align:center;font-size:16px}
+button{margin-top:14px;padding:14px 25px;border:0;border-radius:10px;
+ background:#b9d5ff;color:#10213a;font-weight:bold;font-size:15px}
+#message{display:none;text-align:left;white-space:pre-wrap;
+ line-height:1.9;margin-top:28px;border-top:1px solid #ffffff33;padding-top:22px}
+#status{font:13px Arial;color:#ffcaca}
+footer{font:10px Arial;letter-spacing:2px;color:#829bbd;margin-top:30px}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div class="moon"></div>
+<main>
+ <div class="small">A LITTLE MESSAGE BENEATH THE STARS</div>
+ <h1>Under the Same Sky</h1>
+ <p id="intro">Some memories deserve a quiet place among the stars.<br>
+ Enter the password to open this message.</p>
+ <form id="unlock">
+  <input id="password" type="password" placeholder="Enter password" required>
+  <button type="submit">Open the message</button>
+ </form>
+ <p id="status"></p>
+ <div id="message"></div>
+ <footer>WHEREVER LIFE TAKES US · UNDER THE SAME SKY</footer>
+</main>
+<script>
+const sky=document.getElementById('stars');
+for(let i=0;i<100;i++){
+ const s=document.createElement('i');
+ s.className='star';
+ s.style.left=Math.random()*100+'%';
+ s.style.top=Math.random()*100+'%';
+ s.style.animationDelay=Math.random()*4+'s';
+ sky.appendChild(s);
+}
+const decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+document.getElementById('unlock').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const status=document.getElementById('status');
+ try{
+  const r=await fetch('./letter.enc',{cache:'no-store'});
+  if(!r.ok)throw Error('The encrypted letter is not ready yet.');
+  const data=await r.json();
+  const material=await crypto.subtle.importKey(
+   'raw',new TextEncoder().encode(document.getElementById('password').value),
+   'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({
+   name:'PBKDF2',salt:decode(data.salt),iterations:310000,hash:'SHA-256'
+  },material,{name:'AES-GCM',length:256},false,['decrypt']);
+  const plain=await crypto.subtle.decrypt({
+   name:'AES-GCM',iv:decode(data.iv)
+  },key,decode(data.ciphertext));
+  document.getElementById('message').textContent=new TextDecoder().decode(plain);
+  document.getElementById('message').style.display='block';
+  document.getElementById('unlock').style.display='none';
+  document.getElementById('intro').style.display='none';
+ }catch(err){
+  status.textContent=err.message==='The encrypted letter is not ready yet.'
+   ?err.message:'Incorrect password or encrypted message unavailable.';
+ }
+});
+</script>
+</body>
+</html>
