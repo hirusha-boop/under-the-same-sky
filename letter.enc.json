@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "algorithm": "AES-GCM",
+  "kdf": "PBKDF2-SHA-256",
+  "iterations": 310000,
+  "salt": "rgb04ImM4FHJL11530BKaA==",
+  "iv": "yhSbp1xksQgphnVj",
+  "ciphertext": "fwXGHoEj5oOZJgCH6rO+7b1LB2LhnQtpdDd9YgBKa2+88LoA6GANcE7rhBx/3DEFutpiPnyJKLz/E2YN3VCFJIfmmoDjVlg2svg0StbcSNaBxoyIHRjPja0v8iCcA6HxXeD9xUcvriVXjRGVjONyQsetL36RimoPv6duuQOr2kmRJTexpwJMR6FmHRfRQcUoQ3dPY58atmuPcB/eWfPtB6Y0PKHCW/YwFdK/QvEun2pbmiqVlyGqFMSIIhtGKcVMjNe8W+env4Tc3oEwzbkslOQrJU/BEpy4RRpR1HggvehrQ5V9WULt3qwHIRe+mS+rWCzL7JzLpoCw0L0TOuPuCqgovEsDt3vcCTQWwNxLVcvJnebctskGiA2gu/zM59DoEdb1F8Ob2qUHQMJWiTi0awo8Kcx5xoeM5g6BZc6389AhKAM/hR6P9eWEA5rnUTLV50K3tuWPYWnWUVKt4STjpfW0xZm7urTC258EYAM46KWCI1tpU1r3wdJmDbuCx80FfEMJwcbVCLcAB37iEtOaSUs6I1Bdr8dvq7scHNTr4fLZTJIBi6Js27xwj/Ky4rF6uQn7OVtaXcFHkuLrJhY7k1qeJ1bwR2SGuHfNEkQKlxoM67wLyvDc+lOspWuEJhljdPQMymaFZvHcHDq+6mbJnp3aNvlUDkq2xj9pZrAXHDwPLeHgzgSzgSBKHRJ9ArmXxrhAgzQxRwDEtoODavkpUg4Xk4U4xcbvznWa+vwVDOn5EZuq+2On8zcsAkAPkFNgGsH2A9h+FqVVkudWDuydvXOSqH0LTQIq39nfZ8pP6VCIM5TJBBFvubGjKHifxcvAwQC6vlooEwIWZKlLRTl5kLQM4MlP1W/V"
+}
